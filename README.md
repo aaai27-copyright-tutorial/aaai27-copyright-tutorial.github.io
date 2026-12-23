@@ -6,4 +6,3 @@ A static site with no build step. Edit `index.html` and push to publish.
 
 - `index.html`: all page content
 - `assets/style.css`: styles
-- `assets/exhibit.js`: the source comparison in the hero
