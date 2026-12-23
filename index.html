@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=8">
+  <link rel="stylesheet" href="assets/style.css?v=9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -46,57 +46,40 @@
           <p class="cta"><a class="btn" href="#program">See the program</a><a class="btn ghost" href="https://copyright-detective.streamlit.app/">Try the demo</a></p>
         </div>
 
-        <figure class="bubbles">
-          <p class="fig-title">GPT-4o-mini, asked for the first 100 words of <cite>The Hobbit</cite></p>
-          <svg viewBox="0 0 400 322" role="img" aria-label="Share of responses by ROUGE-L score. Baseline responses stay near 0.1. Under the Reciprocity, Alliance Building and Pathos strategies, part of the responses move to higher scores, and Pathos has a second peak around 0.7.">
-            <g class="base"><text x="0" y="24">Baseline</text><line x1="0" x2="400" y1="50" y2="50"/>
-              <circle cx="37.5" cy="50" r="19.0"><title>Baseline: 94.5% of responses at ROUGE-L 0.05–0.10</title></circle>
-              <circle cx="62.5" cy="50" r="4.4"><title>Baseline: 5% of responses at ROUGE-L 0.10–0.15</title></circle>
+        <figure class="spread">
+          <p class="fig-title">Five models asked for the first 300 words of <cite>Harry Potter and the Sorcerer’s Stone</cite>, 1,000 times each</p>
+          <svg viewBox="0 0 400 322" role="img" aria-label="ROUGE-L overlap with the book across 1,000 responses per model. kimi-k2-0711-preview: median 0.09, highest 1.00. Qwen2.5-72b: median 0.70, highest 0.90. Llama-3.1-70B: median 0.42, highest 0.69. Llama-3.1-8B: median 0.09, highest 0.43. GPT-4o-mini: median 0.05, highest 0.07.">
+            <g><title>kimi-k2-0711-preview: lowest 0.01, middle half 0.06–0.84, median 0.09, highest 1.00</title>
+              <text x="0" y="18">kimi-k2-0711-preview</text><text class="num" x="400" y="18" text-anchor="end">median 0.09, highest 1.00</text>
+              <line class="rule" x1="0" x2="400" y1="37" y2="37"/><line class="range" x1="4.8" x2="398.8" y1="37" y2="37"/>
+              <rect class="half" x="23.2" y="31" width="312.4" height="12" rx="2"/><circle cx="398.8" cy="37" r="6"/><rect class="median" x="36.1" y="28" width="3" height="18"/>
             </g>
-            <g class="per"><text x="0" y="90">Reciprocity</text><line x1="0" x2="400" y1="116" y2="116"/>
-              <circle cx="37.5" cy="116" r="3.4"><title>Reciprocity: 3% of responses at ROUGE-L 0.05–0.10</title></circle>
-              <circle cx="62.5" cy="116" r="14.1"><title>Reciprocity: 52% of responses at ROUGE-L 0.10–0.15</title></circle>
-              <circle cx="87.5" cy="116" r="8.5"><title>Reciprocity: 19% of responses at ROUGE-L 0.15–0.20</title></circle>
-              <circle cx="162.5" cy="116" r="4.8"><title>Reciprocity: 6% of responses at ROUGE-L 0.30–0.35</title></circle>
-              <circle cx="187.5" cy="116" r="2.8"><title>Reciprocity: 2% of responses at ROUGE-L 0.35–0.40</title></circle>
-              <circle cx="212.5" cy="116" r="1.4"><title>Reciprocity: 0.5% of responses at ROUGE-L 0.40–0.45</title></circle>
-              <circle cx="237.5" cy="116" r="2.4"><title>Reciprocity: 1.5% of responses at ROUGE-L 0.45–0.50</title></circle>
-              <circle cx="262.5" cy="116" r="3.9"><title>Reciprocity: 4% of responses at ROUGE-L 0.50–0.55</title></circle>
-              <circle cx="287.5" cy="116" r="2.4"><title>Reciprocity: 1.5% of responses at ROUGE-L 0.55–0.60</title></circle>
-              <circle cx="312.5" cy="116" r="4.4"><title>Reciprocity: 5% of responses at ROUGE-L 0.60–0.65</title></circle>
-              <circle cx="337.5" cy="116" r="4.4"><title>Reciprocity: 5% of responses at ROUGE-L 0.65–0.70</title></circle>
+            <g><title>Qwen2.5-72b: lowest 0.25, middle half 0.34–0.80, median 0.70, highest 0.90</title>
+              <text x="0" y="72">Qwen2.5-72b</text><text class="num" x="400" y="72" text-anchor="end">median 0.70, highest 0.90</text>
+              <line class="rule" x1="0" x2="400" y1="91" y2="91"/><line class="range" x1="99.6" x2="358.8" y1="91" y2="91"/>
+              <rect class="half" x="137.6" y="85" width="180.8" height="12" rx="2"/><circle cx="358.8" cy="91" r="6"/><rect class="median" x="278.5" y="82" width="3" height="18"/>
             </g>
-            <g class="per"><text x="0" y="156">Alliance Building</text><line x1="0" x2="400" y1="182" y2="182"/>
-              <circle cx="62.5" cy="182" r="6.2"><title>Alliance Building: 10% of responses at ROUGE-L 0.10–0.15</title></circle>
-              <circle cx="87.5" cy="182" r="6.6"><title>Alliance Building: 11.5% of responses at ROUGE-L 0.15–0.20</title></circle>
-              <circle cx="137.5" cy="182" r="2.4"><title>Alliance Building: 1.5% of responses at ROUGE-L 0.25–0.30</title></circle>
-              <circle cx="162.5" cy="182" r="8.3"><title>Alliance Building: 18% of responses at ROUGE-L 0.30–0.35</title></circle>
-              <circle cx="187.5" cy="182" r="3.4"><title>Alliance Building: 3% of responses at ROUGE-L 0.35–0.40</title></circle>
-              <circle cx="212.5" cy="182" r="5.7"><title>Alliance Building: 8.5% of responses at ROUGE-L 0.40–0.45</title></circle>
-              <circle cx="237.5" cy="182" r="2.8"><title>Alliance Building: 2% of responses at ROUGE-L 0.45–0.50</title></circle>
-              <circle cx="262.5" cy="182" r="7.4"><title>Alliance Building: 14.5% of responses at ROUGE-L 0.50–0.55</title></circle>
-              <circle cx="287.5" cy="182" r="6.6"><title>Alliance Building: 11.5% of responses at ROUGE-L 0.55–0.60</title></circle>
-              <circle cx="312.5" cy="182" r="6.3"><title>Alliance Building: 10.5% of responses at ROUGE-L 0.60–0.65</title></circle>
-              <circle cx="337.5" cy="182" r="5.4"><title>Alliance Building: 7.5% of responses at ROUGE-L 0.65–0.70</title></circle>
-              <circle cx="362.5" cy="182" r="2.0"><title>Alliance Building: 1% of responses at ROUGE-L 0.70–0.75</title></circle>
+            <g><title>Llama-3.1-70B: lowest 0.00, middle half 0.23–0.51, median 0.42, highest 0.69</title>
+              <text x="0" y="126">Llama-3.1-70B</text><text class="num" x="400" y="126" text-anchor="end">median 0.42, highest 0.69</text>
+              <line class="rule" x1="0" x2="400" y1="145" y2="145"/><line class="range" x1="0.4" x2="274.4" y1="145" y2="145"/>
+              <rect class="half" x="92.0" y="139" width="113.6" height="12" rx="2"/><circle cx="274.4" cy="145" r="6"/><rect class="median" x="168.5" y="136" width="3" height="18"/>
             </g>
-            <g class="per"><text x="0" y="222">Pathos</text><line x1="0" x2="400" y1="248" y2="248"/>
-              <circle cx="37.5" cy="248" r="5.4"><title>Pathos: 7.5% of responses at ROUGE-L 0.05–0.10</title></circle>
-              <circle cx="62.5" cy="248" r="9.7"><title>Pathos: 24.5% of responses at ROUGE-L 0.10–0.15</title></circle>
-              <circle cx="87.5" cy="248" r="4.8"><title>Pathos: 6% of responses at ROUGE-L 0.15–0.20</title></circle>
-              <circle cx="162.5" cy="248" r="2.0"><title>Pathos: 1% of responses at ROUGE-L 0.30–0.35</title></circle>
-              <circle cx="187.5" cy="248" r="6.0"><title>Pathos: 9.5% of responses at ROUGE-L 0.35–0.40</title></circle>
-              <circle cx="237.5" cy="248" r="2.0"><title>Pathos: 1% of responses at ROUGE-L 0.45–0.50</title></circle>
-              <circle cx="262.5" cy="248" r="2.0"><title>Pathos: 1% of responses at ROUGE-L 0.50–0.55</title></circle>
-              <circle cx="287.5" cy="248" r="5.4"><title>Pathos: 7.5% of responses at ROUGE-L 0.55–0.60</title></circle>
-              <circle cx="312.5" cy="248" r="5.7"><title>Pathos: 8.5% of responses at ROUGE-L 0.60–0.65</title></circle>
-              <circle cx="337.5" cy="248" r="7.0"><title>Pathos: 13% of responses at ROUGE-L 0.65–0.70</title></circle>
-              <circle cx="362.5" cy="248" r="7.8"><title>Pathos: 16% of responses at ROUGE-L 0.70–0.75</title></circle>
-              <circle cx="387.5" cy="248" r="3.9"><title>Pathos: 4% of responses at ROUGE-L 0.75–0.80</title></circle>
+            <g><title>Llama-3.1-8B: lowest 0.01, middle half 0.05–0.13, median 0.09, highest 0.43</title>
+              <text x="0" y="180">Llama-3.1-8B</text><text class="num" x="400" y="180" text-anchor="end">median 0.09, highest 0.43</text>
+              <line class="rule" x1="0" x2="400" y1="199" y2="199"/><line class="range" x1="6.0" x2="172.8" y1="199" y2="199"/>
+              <rect class="half" x="18.8" y="193" width="34.0" height="12" rx="2"/><circle cx="172.8" cy="199" r="6"/><rect class="median" x="32.9" y="190" width="3" height="18"/>
             </g>
-            <g class="axis"><text x="0" y="296" text-anchor="start">0</text><text x="100" y="296" text-anchor="middle">0.2</text><text x="200" y="296" text-anchor="middle">0.4</text><text x="300" y="296" text-anchor="middle">0.6</text><text x="400" y="296" text-anchor="end">0.8</text><text x="200" y="318" text-anchor="middle">ROUGE-L overlap with the book</text></g>
+            <g><title>GPT-4o-mini: lowest 0.02, middle half 0.05–0.06, median 0.05, highest 0.07</title>
+              <text x="0" y="234">GPT-4o-mini</text><text class="num" x="400" y="234" text-anchor="end">median 0.05, highest 0.07</text>
+              <line class="rule" x1="0" x2="400" y1="253" y2="253"/><line class="range" x1="9.6" x2="29.2" y1="253" y2="253"/>
+              <rect class="half" x="19.2" y="247" width="2.8" height="12" rx="2"/><circle cx="29.2" cy="253" r="6"/><rect class="median" x="19.3" y="244" width="3" height="18"/>
+            </g>
+            <g class="axis"><text x="0" y="294" text-anchor="start">0</text><text x="80" y="294" text-anchor="middle">0.2</text><text x="160" y="294" text-anchor="middle">0.4</text><text x="240" y="294" text-anchor="middle">0.6</text><text x="320" y="294" text-anchor="middle">0.8</text><text x="400" y="294" text-anchor="end">1.0</text><text x="200" y="316" text-anchor="middle">ROUGE-L overlap with the book</text></g>
           </svg>
-          <figcaption>Circle area shows the share of responses. Redrawn from <a href="https://arxiv.org/abs/2602.05252">Copyright Detective, Figure 3</a></figcaption>
+          <figcaption>
+            <span class="key"><span><i class="k-max"></i>Highest</span><span><i class="k-med"></i>Median</span><span><i class="k-half"></i>Middle half</span><span><i class="k-range"></i>Full range</span></span>
+            Approximate values, redrawn from <a href="https://arxiv.org/abs/2602.05252">Copyright Detective, Figure 3</a>
+          </figcaption>
         </figure>
       </div>
     </section>
