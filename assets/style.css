@@ -56,17 +56,26 @@ h1 { font-size: clamp(2rem, 4.1vw, 3rem); font-weight: 700; line-height: 1.08; l
 
 /* Figures, redrawn from the paper */
 figure { margin: 0; }
-.bubbles { width: 100%; max-width: 31rem; justify-self: end; }
+.spread { width: 100%; max-width: 31rem; justify-self: end; }
 .fig-title { font-weight: 600; margin-bottom: 0.75rem; }
-.bubbles svg { display: block; width: 100%; height: auto; overflow: visible; }
-.bubbles text { fill: #fff; font-size: 14px; font-weight: 600; }
-.bubbles line { stroke: #3a4968; }
-.bubbles circle { fill: var(--mark); }
-.bubbles .base circle { fill: #b9c6dd; }
-.bubbles circle:hover { fill: #fff; }
-.bubbles .axis text { fill: #cdd6e6; font-weight: 400; }
-.bubbles figcaption { margin-top: 1rem; font-size: 0.95rem; color: #cdd6e6; }
-.bubbles a { color: #fff; }
+.spread svg { display: block; width: 100%; height: auto; overflow: visible; }
+.spread text { fill: #fff; font-size: 14px; font-weight: 600; }
+.spread .rule { stroke: #2c3a57; }
+.spread .range { stroke: #93a5c8; stroke-width: 2; }
+.spread .half { fill: #6c82b0; }
+.spread .median { fill: #fff; }
+.spread circle { fill: var(--mark); }
+.spread .num { fill: #cdd6e6; font-weight: 400; }
+.key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; margin-bottom: 0.5rem; }
+.key span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.key i { display: block; }
+.k-max { width: 11px; height: 11px; border-radius: 50%; background: var(--mark); }
+.k-med { width: 3px; height: 15px; background: #fff; }
+.k-half { width: 18px; height: 11px; border-radius: 2px; background: #6c82b0; }
+.k-range { width: 18px; height: 2px; background: #93a5c8; }
+.spread .axis text { fill: #cdd6e6; font-weight: 400; }
+.spread figcaption { margin-top: 1rem; font-size: 0.95rem; color: #cdd6e6; }
+.spread a { color: #fff; }
 .system { margin-top: 3rem; }
 .pipe { display: grid; grid-template-columns: 11rem minmax(0, 1fr) 15rem; gap: 2.75rem; }
 .stage { position: relative; display: flex; flex-direction: column; }
@@ -129,7 +138,7 @@ footer a { color: #fff; }
 
 @media (max-width: 60rem) {
   .hero-in { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .bubbles { justify-self: start; }
+  .spread { justify-self: start; }
   .pipe { grid-template-columns: minmax(0, 1fr); }
   .stage + .stage::before { left: 50%; top: -1.9rem; transform: translateX(-50%) rotate(135deg); }
   .inputs { grid-template-columns: 1fr 1fr; }
