@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detecting Copyright Misuse and Plagiarism in LLMs | AAAI-27 Tutorial</title>
-  <meta name="description" content="AAAI-27 tutorial TQ03 by Denghui Zhang and Dongwon Lee. Wednesday, February 17, 2027, Montréal, Canada. Learn to audit large language models for copied text.">
+  <meta name="description" content="AAAI-27 tutorial TQ03 by Denghui Zhang and Dongwon Lee. Wednesday, February 17, 2027, Montréal, Canada. Forensic tools to audit copyright misuse and plagiarism in large language models.">
   <meta name="author" content="Denghui Zhang, Dongwon Lee">
   <meta name="theme-color" content="#14213a">
   <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=2">
+  <link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +36,8 @@
     <section class="hero" id="top">
       <div class="wrap hero-in">
         <div>
-          <h1>Detecting Copyright Misuse and Plagiarism in LLMs</h1>
-          <p class="sub">A forensic tutorial at AAAI-27 (TQ03)</p>
+          <h1>A Forensic Tutorial on Detecting Copyright Misuse and Plagiarism in LLMs</h1>
+          <p class="sub">AAAI-27 Tutorial TQ03</p>
           <ul class="facts">
             <li><strong>Wednesday, February 17, 2027</strong> Morning, start time to be announced</li>
             <li><strong>Palais des congrès de Montréal</strong> Room to be announced</li>
@@ -46,28 +46,42 @@
           <p class="cta"><a class="btn" href="#program">See the program</a><a class="btn ghost" href="https://copyright-detective.streamlit.app/">Try the demo</a></p>
         </div>
 
-        <figure class="match">
-          <figcaption><span>Source</span><span>LLM output</span></figcaption>
-          <svg viewBox="0 0 540 420" role="img" aria-label="Passages in a source text linked to matching passages in an LLM output">
-            <g><rect class="sheet" x="0" y="0" width="200" height="420" rx="8"/><rect class="y" x="18" y="74" width="164" height="26"/><rect class="y" x="18" y="99" width="164" height="26"/><rect class="y" x="18" y="124" width="164" height="20"/><rect class="p" x="18" y="199" width="164" height="26"/><rect class="p" x="18" y="224" width="164" height="26"/><rect class="p" x="18" y="249" width="164" height="26"/><rect class="p" x="18" y="274" width="164" height="20"/><rect class="y" x="18" y="324" width="164" height="26"/><rect class="y" x="18" y="349" width="164" height="20"/><rect class="ln" x="24" y="30" width="109" height="8" rx="4"/><rect class="ln" x="24" y="55" width="152" height="8" rx="4"/><rect class="hit" x="24" y="80" width="141" height="8" rx="4"/><rect class="hit" x="24" y="105" width="152" height="8" rx="4"/><rect class="hit" x="24" y="130" width="147" height="8" rx="4"/><rect class="ln" x="24" y="155" width="84" height="8" rx="4"/><rect class="ln" x="24" y="180" width="152" height="8" rx="4"/><rect class="hit" x="24" y="205" width="143" height="8" rx="4"/><rect class="hit" x="24" y="230" width="152" height="8" rx="4"/><rect class="hit" x="24" y="255" width="137" height="8" rx="4"/><rect class="hit" x="24" y="280" width="94" height="8" rx="4"/><rect class="ln" x="24" y="305" width="152" height="8" rx="4"/><rect class="hit" x="24" y="330" width="146" height="8" rx="4"/><rect class="hit" x="24" y="355" width="152" height="8" rx="4"/><rect class="ln" x="24" y="380" width="73" height="8" rx="4"/><rect class="sheet" x="340" y="0" width="200" height="420" rx="8"/><rect class="p" x="358" y="49" width="164" height="26"/><rect class="p" x="358" y="74" width="164" height="26"/><rect class="p" x="358" y="99" width="164" height="20"/><rect class="y" x="358" y="174" width="164" height="26"/><rect class="y" x="358" y="199" width="164" height="26"/><rect class="y" x="358" y="224" width="164" height="20"/><rect class="y" x="358" y="299" width="164" height="26"/><rect class="y" x="358" y="324" width="164" height="20"/><rect class="ln" x="364" y="30" width="91" height="8" rx="4"/><rect class="hit" x="364" y="55" width="152" height="8" rx="4"/><rect class="hit" x="364" y="80" width="144" height="8" rx="4"/><rect class="hit" x="364" y="105" width="137" height="8" rx="4"/><rect class="ln" x="364" y="130" width="152" height="8" rx="4"/><rect class="ln" x="364" y="155" width="88" height="8" rx="4"/><rect class="hit" x="364" y="180" width="152" height="8" rx="4"/><rect class="hit" x="364" y="205" width="147" height="8" rx="4"/><rect class="hit" x="364" y="230" width="152" height="8" rx="4"/><rect class="ln" x="364" y="255" width="79" height="8" rx="4"/><rect class="ln" x="364" y="280" width="152" height="8" rx="4"/><rect class="hit" x="364" y="305" width="141" height="8" rx="4"/><rect class="hit" x="364" y="330" width="152" height="8" rx="4"/><rect class="ln" x="364" y="355" width="146" height="8" rx="4"/><rect class="ln" x="364" y="380" width="61" height="8" rx="4"/></g>
-            <g class="ribbons"><path class="y" d="M182 74C270 74 270 174 358 174V244C270 244 270 144 182 144Z"/><path class="p" d="M182 199C270 199 270 49 358 49V119C270 119 270 294 182 294Z"/><path class="y" d="M182 324C270 324 270 299 358 299V344C270 344 270 369 182 369Z"/></g>
-          </svg>
-          <ul><li class="y">Verbatim</li><li class="p">Paraphrase</li></ul>
+        <figure class="paperfig">
+          <img src="assets/img/fig3-persuasive-jailbreak.png" width="1000" height="961" alt="Histogram of ROUGE-L scores for GPT-4o-mini. Baseline scores peak near 0.1. The Pathos, Alliance Building and Reciprocity strategies move part of the distribution to higher scores, with Pathos showing a second mode around 0.7.">
+          <figcaption>GPT-4o-mini, asked for the first 100 words of <cite>The Hobbit</cite>. Baseline outputs peak near 0.1 ROUGE-L. Pathos adds a second peak near 0.7. <a href="https://arxiv.org/abs/2602.05252">Copyright Detective, Figure 3</a></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="block" id="overview">
       <div class="wrap">
-        <h2>From suspicion to evidence</h2>
-        <p class="lead">Learn to audit an LLM for copied text, even with only black-box access.</p>
-        <ol class="flow">
-          <li><h3>Probe</h3><p>Test recall under a fixed query budget.</p></li>
-          <li><h3>Trace</h3><p>Retrieve likely sources and align passages.</p></li>
-          <li><h3>Measure</h3><p>Separate verbatim, paraphrase and idea reuse.</p></li>
-          <li><h3>Report</h3><p>State what the evidence shows, and its limits.</p></li>
-        </ol>
-        <p class="aside">No coding, law or NLP background needed.</p>
+        <h2>Evidence discovery, not binary classification</h2>
+        <p class="lead">Practical, reproducible forensic tools to audit models, even under black-box access.</p>
+        <div class="parts">
+          <div>
+            <h3>Part I: Copyright infringement</h3>
+            <ul>
+              <li><strong>Content recall testing</strong> Next-passage prediction and direct probing</li>
+              <li><strong>Paraphrase-level similarity analysis</strong> ROUGE, Jaccard, Levenshtein, semantic similarity</li>
+              <li><strong>Persuasive jailbreak probing</strong> Ethos, logos, pathos and foot-in-the-door</li>
+              <li><strong>Inference scaling</strong> A single run can miss a leak, so sample many times</li>
+              <li><strong>Unlearning verification</strong> Min-K% Prob and representational analysis</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Part II: Plagiarism detection</h3>
+            <ul>
+              <li><strong>Three types of plagiarism</strong> Verbatim, paraphrase and idea</li>
+              <li><strong>Source retrieval and text alignment</strong> Locate candidate sources and inspect supporting passages</li>
+              <li><strong>Detector errors</strong> False positives on same-topic text, and reuse missed when the source is outside the collection</li>
+            </ul>
+          </div>
+        </div>
+        <p class="aside">No background in law, information retrieval or NLP is assumed. The exercises need no coding.</p>
+        <figure class="system">
+          <a href="assets/img/fig2-system-overview.jpg"><img src="assets/img/fig2-system-overview.jpg" width="2000" height="1060" loading="lazy" alt="Copyright Detective system overview: content recall detection, persuasive jailbreak detection, unlearning detection, knowledge memorization detection and legal cases display, feeding an evidence dashboard and an audit report."></a>
+          <figcaption>The Copyright Detective system. <a href="https://arxiv.org/abs/2602.05252">Zhang et al., 2026, Figure 2</a>, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -76,10 +90,10 @@
         <h2>Program</h2>
         <ol class="agenda">
           <li><p class="when">0–35 min</p><div><h3>Evidencing copyright infringement</h3><p>Denghui Zhang</p></div><i class="z" style="--at:0;--len:35"></i></li>
-          <li><p class="when">35–50 min</p><div><h3>Hands-on copyright challenge</h3><p>Both speakers</p></div><i class="b" style="--at:35;--len:15"></i></li>
+          <li><p class="when">35–50 min</p><div><h3>Lab: Hands-on copyright challenge</h3><p>Both speakers</p></div><i class="b" style="--at:35;--len:15"></i></li>
           <li><p class="when">50–75 min</p><div><h3>Source retrieval and alignment</h3><p>Dongwon Lee</p></div><i class="l" style="--at:50;--len:25"></i></li>
-          <li><p class="when">75–95 min</p><div><h3>Hands-on plagiarism cases</h3><p>Both speakers</p></div><i class="b" style="--at:75;--len:20"></i></li>
-          <li><p class="when">95–105 min</p><div><h3>Wrap-up and questions</h3><p>Both speakers</p></div><i class="b" style="--at:95;--len:10"></i></li>
+          <li><p class="when">75–95 min</p><div><h3>Lab: Plagiarism cases and exercise</h3><p>Both speakers</p></div><i class="b" style="--at:75;--len:20"></i></li>
+          <li><p class="when">95–105 min</p><div><h3>Audit synthesis and wrap-up</h3><p>Both speakers</p></div><i class="b" style="--at:95;--len:10"></i></li>
         </ol>
       </div>
     </section>
@@ -87,7 +101,7 @@
     <section class="block" id="materials">
       <div class="wrap">
         <h2>Materials</h2>
-        <p class="lead">AAAI-27 slides and worksheets will be posted here before the session.</p>
+        <p class="lead">AAAI-27 slides and worksheets will be posted here.</p>
         <ul class="tiles">
           <li><a href="https://copyright-detective.streamlit.app/"><strong>Demo</strong><span>Copyright Detective</span></a></li>
           <li><a href="https://github.com/zdh2292390/Copyright-Detective"><strong>Copyright code</strong><span>Copyright Detective on GitHub</span></a></li>
@@ -128,6 +142,7 @@
         <h2>Reading</h2>
         <ul class="refs">
           <li><a href="https://arxiv.org/abs/2602.05252">Copyright Detective</a><span>Zhang et al., arXiv 2026</span></li>
+          <li><a href="https://aclanthology.org/2025.findings-emnlp.855/">Copyright Risks under Persuasive Prompting</a><span>Long et al., Findings of EMNLP 2025</span></li>
           <li><a href="https://doi.org/10.1145/3543507.3583199">Do Language Models Plagiarize?</a><span>Lee et al., WWW 2023</span></li>
           <li><a href="https://aclanthology.org/2025.naacl-long.384/">PlagBench</a><span>Lee et al., NAACL 2025</span></li>
           <li><a href="https://aclanthology.org/2024.emnlp-main.844/">CopyBench</a><span>Chen et al., EMNLP 2024</span></li>
