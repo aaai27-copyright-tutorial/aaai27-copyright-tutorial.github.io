@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detecting Copyright Misuse and Plagiarism in LLMs | AAAI-27 Tutorial</title>
+  <meta name="description" content="AAAI-27 tutorial TQ03 by Denghui Zhang and Dongwon Lee. Wednesday, February 17, 2027, Montréal, Canada. Learn to audit large language models for copied text.">
+  <meta name="author" content="Denghui Zhang, Dongwon Lee">
+  <meta name="theme-color" content="#14213a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="A Forensic Tutorial on Detecting Copyright Misuse and Plagiarism in LLMs">
+  <meta property="og:description" content="AAAI-27 tutorial TQ03. Wednesday, February 17, 2027, Montréal, Canada.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213a'/%3E%3Crect x='6' y='8' width='20' height='3' fill='%23fff'/%3E%3Crect x='6' y='14' width='20' height='5' fill='%23ffe04d'/%3E%3Crect x='6' y='22' width='13' height='3' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="#top">AAAI-27 Tutorial</a>
+      <nav aria-label="Sections">
+        <a href="#overview">Overview</a>
+        <a href="#program">Program</a>
+        <a href="#materials">Materials</a>
+        <a href="#speakers">Speakers</a>
+        <a href="#reading">Reading</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-in">
+        <div>
+          <h1>Detecting Copyright Misuse and Plagiarism in LLMs</h1>
+          <p class="sub">A forensic tutorial at AAAI-27 (TQ03)</p>
+          <ul class="facts">
+            <li><strong>Wednesday, February 17, 2027</strong> Morning, start time to be announced</li>
+            <li><strong>Palais des congrès de Montréal</strong> Room to be announced</li>
+            <li><strong>105 minutes</strong> In person</li>
+          </ul>
+          <p class="cta"><a class="btn" href="#program">See the program</a><a class="btn ghost" href="https://copyright-detective.streamlit.app/">Try the demo</a></p>
+        </div>
+
+        <div class="exhibit" role="group" aria-label="Example: comparing a passage with its source">
+          <p class="tag">Source: <cite>Pride and Prejudice</cite></p>
+          <p class="text" id="src">It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.</p>
+          <div class="tabs" role="group" aria-label="Choose a passage to compare" hidden>
+            <button type="button" data-case="copied" aria-pressed="true">Copied</button>
+            <button type="button" data-case="reworded" aria-pressed="false">Reworded</button>
+            <button type="button" data-case="independent" aria-pressed="false">Independent</button>
+          </div>
+          <p class="text" id="out" aria-live="polite">It is a truth universally acknowledged, that a single man in possession of a good fortune must want a wife.</p>
+          <div class="score">
+            <p><span>ROUGE-L</span> <b id="rouge">0.93</b></p>
+            <p id="note">Long overlap. Strong evidence of reuse.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="overview">
+      <div class="wrap">
+        <h2>From suspicion to evidence</h2>
+        <p class="lead">Learn to audit an LLM for copied text, even with only black-box access.</p>
+        <ol class="flow">
+          <li><h3>Probe</h3><p>Test recall under a fixed query budget.</p></li>
+          <li><h3>Trace</h3><p>Retrieve likely sources and align passages.</p></li>
+          <li><h3>Measure</h3><p>Separate verbatim, paraphrase and idea reuse.</p></li>
+          <li><h3>Report</h3><p>State what the evidence shows, and its limits.</p></li>
+        </ol>
+        <p class="aside">No coding, law or NLP background needed.</p>
+      </div>
+    </section>
+
+    <section class="block tint" id="program">
+      <div class="wrap">
+        <h2>Program</h2>
+        <ol class="agenda">
+          <li><p class="when">0–35 min</p><div><h3>Evidencing copyright infringement</h3><p>Denghui Zhang</p></div><i class="z" style="--at:0;--len:35"></i></li>
+          <li><p class="when">35–50 min</p><div><h3>Hands-on copyright challenge</h3><p>Both speakers</p></div><i class="b" style="--at:35;--len:15"></i></li>
+          <li><p class="when">50–75 min</p><div><h3>Source retrieval and alignment</h3><p>Dongwon Lee</p></div><i class="l" style="--at:50;--len:25"></i></li>
+          <li><p class="when">75–95 min</p><div><h3>Hands-on plagiarism cases</h3><p>Both speakers</p></div><i class="b" style="--at:75;--len:20"></i></li>
+          <li><p class="when">95–105 min</p><div><h3>Wrap-up and questions</h3><p>Both speakers</p></div><i class="b" style="--at:95;--len:10"></i></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block" id="materials">
+      <div class="wrap">
+        <h2>Materials</h2>
+        <p class="lead">AAAI-27 slides and worksheets will be posted here before the session.</p>
+        <ul class="tiles">
+          <li><a href="https://copyright-detective.streamlit.app/"><strong>Demo</strong><span>Copyright Detective</span></a></li>
+          <li><a href="https://github.com/zdh2292390/Copyright-Detective"><strong>Copyright code</strong><span>Copyright Detective on GitHub</span></a></li>
+          <li><a href="https://github.com/Brit7777/LM-plagiarism"><strong>Plagiarism code</strong><span>LM-plagiarism on GitHub</span></a></li>
+          <li><a href="https://evidencing-llm-misuse.github.io/assets/slides/kdd2026-copyright-tutorial-slides.pdf"><strong>KDD 2026 slides</strong><span>PDF, 28 MB</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=z9Lh4kNDHiM"><strong>Demo video</strong><span>YouTube</span></a></li>
+          <li><a href="https://evidencing-llm-misuse.github.io/"><strong>KDD 2026 tutorial</strong><span>Previous edition</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block tint" id="speakers">
+      <div class="wrap">
+        <h2>Speakers</h2>
+        <div class="people">
+          <article>
+            <img src="assets/img/denghui-zhang.jpg" alt="Portrait of Denghui Zhang" width="600" height="598" loading="lazy">
+            <div>
+              <h3>Denghui Zhang</h3>
+              <p>Assistant Professor<br>Stevens Institute of Technology</p>
+              <p class="contact"><a href="https://zhangdenghui.site/">Homepage</a><a href="mailto:dzhang42@stevens.edu">Email</a></p>
+            </div>
+          </article>
+          <article>
+            <img src="assets/img/dongwon-lee.jpg" alt="Portrait of Dongwon Lee" width="480" height="480" loading="lazy">
+            <div>
+              <h3>Dongwon Lee</h3>
+              <p>Frymoyer Chair Professor<br>The Pennsylvania State University</p>
+              <p class="contact"><a href="https://pike.psu.edu/dongwon/">Homepage</a><a href="mailto:dongwon@psu.edu">Email</a></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="reading">
+      <div class="wrap">
+        <h2>Reading</h2>
+        <ul class="refs">
+          <li><a href="https://arxiv.org/abs/2602.05252">Copyright Detective</a><span>Zhang et al., arXiv 2026</span></li>
+          <li><a href="https://doi.org/10.1145/3543507.3583199">Do Language Models Plagiarize?</a><span>Lee et al., WWW 2023</span></li>
+          <li><a href="https://aclanthology.org/2025.naacl-long.384/">PlagBench</a><span>Lee et al., NAACL 2025</span></li>
+          <li><a href="https://aclanthology.org/2024.emnlp-main.844/">CopyBench</a><span>Chen et al., EMNLP 2024</span></li>
+          <li><a href="https://aclanthology.org/2025.naacl-tutorial.7/">LLMs and Copyright Risks</a><span>Zhang, Xu and Zhao, NAACL 2025 tutorial</span></li>
+          <li><a href="https://aclanthology.org/W04-1013/">ROUGE</a><span>Lin, 2004</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p><a href="https://aaai.org/conference/aaai/aaai-27/tutorial-and-lab-forum/">AAAI-27 Tutorial and Lab Forum</a></p>
+      <p>This tutorial does not give legal advice.</p>
+    </div>
+  </footer>
+
+  <script src="assets/exhibit.js" defer></script>
+</body>
+</html>
